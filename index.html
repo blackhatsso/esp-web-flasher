@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رافع كود ESP32</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+            background: #1e1e2f;
+            color: white;
+        }
+        .card {
+            background: #2a2a3a;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        button {
+            background-color: #00b4d8;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #0077b6; }
+        #status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .error { background: #d62828; }
+        .success { background: #2a9d8f; }
+        .loading { background: #e9c46a; color: #333; }
+    </style>
+</head>
+<body>
+    <h1>🚀 ESP32 Web Flasher</h1>
+    <div class="card">
+        <h3>📡 رفع كود الشبكات الوهمية</h3>
+        <p>بث شبكات WiFi بأسماء عربية (Beacon Spam)</p>
+        <button id="flashBtn">🔥 ارفع الكود الآن</button>
+    </div>
+    <div id="status"></div>
+
+    <script type="module">
+        import InstallButton from 'https://unpkg.com/esp-web-tools@3.4.2/dist/web/install-button.js?module';
+        
+        document.getElementById('flashBtn').addEventListener('click', async () => {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = 'loading';
+            statusDiv.innerHTML = '🔄 جاري التوصيل... اختر منفذ ESP32';
+            
+            try {
+                const button = new InstallButton();
+                button.manifest = './beacon-spam/manifest.json';
+                document.body.appendChild(button);
+                
+                button.addEventListener('click', () => {
+                    statusDiv.className = 'success';
+                    statusDiv.innerHTML = '✅ جاري الرفع... انتظر حتى الانتهاء';
+                });
+                
+                button.click();
+            } catch (e) {
+                statusDiv.className = 'error';
+                statusDiv.innerHTML = '❌ خطأ: ' + e.message;
+            }
+        });
+    </script>
+</body>
+</html>
