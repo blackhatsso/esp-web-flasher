@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ESP32 Flasher (بطيء)</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        button { padding: 15px 30px; font-size: 18px; background: #00b4d8; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>ESP32 Web Flasher (نسخة بطيئة)</h1>
+    <button id="flashBtn">🔥 ارفع الكود</button>
+    <div id="status"></div>
+    <script type="module">
+        import InstallButton from 'https://unpkg.com/esp-web-tools@3.4.2/dist/web/install-button.js?module';
+        document.getElementById('flashBtn').addEventListener('click', async () => {
+            const status = document.getElementById('status');
+            status.innerHTML = 'جاري التوصيل...';
+            try {
+                const btn = new InstallButton();
+                btn.manifest = './beacon-spam/manifest.json';
+                btn.baudRate = 115200;
+                document.body.appendChild(btn);
+                btn.click();
+            } catch(e) { status.innerHTML = 'خطأ: ' + e.message; }
+        });
+    </script>
+</body>
+</html>
